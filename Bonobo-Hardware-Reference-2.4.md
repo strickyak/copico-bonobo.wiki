@@ -1,3 +1,39 @@
+## Bonobo Intentions
+
+The Bonobo card is designed to do three things:
+
+1. Be a general purpose I/O board, with the purpose
+defined in software.  To this end, it has a control
+port and a data port, each occupying two addresses,
+and each can be read or written to.
+
+2. Be a programmable timer, that can interrupt the 
+Coco with either /CART or /NMI on a periodic basis.
+This would allow a Coco1 or Coco2 (which have no
+suitable timer) to output audio samples
+at a fixed, useful rate.
+
+3. Use "Spoon Feeding" as a custom booting mechanism.
+This is a technique using /HALT and /SLENB to
+carefully place 6809 instructions on the coco's
+data bus at just the right time, to have it load
+an initial program into RAM and then jump to it.
+
+The hardware design is open source, and has almost all
+of its signals surfaced so that it is easy to add
+header pins for them (just solder them on yourself).
+Then you can extend the hardware to add other devices.
+
+The firmware that runs on the Pi Pico on the card
+is open source and easily modified.  So is the
+"tether" program that runs on your PC.
+
+For instance, you could re-purpose the Bonobo card
+to manage an SD Card.  SD Cards use SPI protocol
+to communicate, and the GPIO pins 0, 1, 2, and 3
+on the Pico, which are available for you to use,
+can be configured to speak SPI in hardware.
+
 ## Bonobo Connections
 
 The Bonobo card fits into the expansion port
@@ -16,7 +52,7 @@ The PC runs a program
 called `tether` to communicate with the Pi Pico
 on the Bonobo card.  The Pi Pico runs firmware
 called `bonobo.uf2`.  Compiled versions of that
-software is currently released here:
+software are currently released here:
 
 http://pizga.net/releases/nekot-bonobo-quick-release/
 
@@ -29,66 +65,32 @@ or Linux for Raspberry Pi.  The `tether` program
 is currently released for these 8 PC operating systems:
 
 * For a 32-bit Linux on Intel / AMD:
-    tether.linux-386.exe
+  `tether.linux-386.exe`
 
 * For a 64-bit Linux on Intel / AMD:
-    tether.linux-amd64.exe
+  `tether.linux-amd64.exe`
 
 * For a 64-bit Raspberry Pi OS:
-    tether.linux-arm64.exe
+  `tether.linux-arm64.exe`
 
 * For a 32-bit Raspberry Pi OS:
-    tether.linux-arm-7.exe
+  `tether.linux-arm-7.exe`
 
 * For older MacOS on Intel:
-    tether.mac-amd64.exe
+  `tether.mac-amd64.exe`
 
 * For newer MacOS on Apple Silicon (M1, M2, M3, M4...):
-    tether.mac-arm64.exe
+  `tether.mac-arm64.exe`
 
 * For 32-bit Windows:
-    tether.win-386.exe
+  `tether.win-386.exe`
 
 * For 64-bit Windows:
-    tether.win-amd64.exe 
+  `tether.win-amd64.exe `
 
 The `tether` programs are also available here:
 
 http://pizga.net/releases/nekot-bonobo-quick-release/
-
-## Bonobo Intentions
-
-The Bonobo card is designed to do three things:
-
-1. Be a general purpose I/O board, with the purpose
-defined in software.  To this end, it has a control
-port and a data port, each occupying two addresses,
-and each can be read or written to.
-
-2. Be a programmable timer, that can interrupt the 
-Coco with either /CART or /NMI on a periodic basis.
-The primary purpose of this is for playing music
-samples on the Coco at a regular rate.
-
-3. Use "Spoon Feeding" as a custom booting mechanism.
-This is a technique using /HALT and /SLENB to
-carefully place 6809 instructions on the coco's
-data bus at just the right time, to have it load
-an initial program into RAM and then jump to it.
-
-The hardware design is open source, and has almost all
-of its signals surfaced so that it is easy to add
-header pins for them (just solder them on yourself).
-
-The firmware that runs on the Pi Pico on the card
-is open source and easily modified.  So is the
-"tether" program that runs on your PC.
-
-For instance, you could re-purpose the Bonobo card
-to manage an SD Card.  SD Cards use SPI protocol
-to communicate, and the GPIO pins 0, 1, 2, and 3
-on the Pico can be configured to speak SPI
-in hardware.
 
 ## Bonobo Hardware Versions
 
@@ -120,6 +122,13 @@ Tether program:
 https://github.com/strickyak/copico-bonobo/blob/main/v2.4/tether/tether.go
 
 ## GPIO Pin usage
+
+See the 
+[Pi Pico pinout diagram](https://www.raspberrypi.com/documentation/microcontrollers/images/pico-pinout.svg)
+and
+[read more about it](https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html).
+
+Here is how the Bonobo card allocates the GPIO pins:
 
 | Header Pin | GPIO Number | Connection |
 |------------|-------------|------------|
