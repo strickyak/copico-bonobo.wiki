@@ -178,7 +178,9 @@ via a bidirectional level-shifting tristate buffer.
 Pico output `g_dir` determines the direction of that buffer.
 If `g_dir` is HIGH, the buffer inputs the Coco data bus and outputs
 to the Pico.  If `g_dir` is low, the buffer inputs from the Pico
-and outputs to the Coco data bus (only do this on a Coco Read cycle!).
+and outputs to the Coco data bus (only do this on a Coco Read cycle,
+and only when either no other device is outputting to the bus
+or you are asserting /SLENB).
 
 Pico output `g_spoon` is the active-low Output Enable for
 another buffer, whose inputs are `g_halt`, `g_slenb`,
@@ -224,7 +226,9 @@ as active-Low, fully decoded strobes on these four pins:
 
 The purpose of having two address for each port is to allow
 16-bit reads and writes to the Data Port, for faster
-transfers.
+transfers.  Eight-bit reads and writes can be done
+to either address for Data or Control; the Pico
+can not distinguish which of the two addresses was used.
 
 Notice that no Address Bus lines reach the Pi Pico,
 only the fully decoded strobes.  That makes it easy to
