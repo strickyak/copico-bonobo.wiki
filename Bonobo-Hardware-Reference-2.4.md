@@ -57,7 +57,9 @@ software are currently released here:
 http://pizga.net/releases/nekot-bonobo-quick-release/
 
 The README in those releases tell you how to use
-the software.
+the software.  Reflashing the firmware is very easy
+and does not require any special hardware,
+besides the USB cable that is already required.
 
 By "PC" we mean a modern (2010's or 2020's) machine, and may be
 running Windows, MacOS, Linux for Intel or AMD,
@@ -105,7 +107,7 @@ to anything.
 
 Version 2.2 had a mistake that required a couple
 of bodge wires and limited its functionality.
-It also had an error, that it still said it was
+It also had a silkscreen error, that it still said it was
 version 2.1.
 
 ## GITHUB Repository
@@ -120,6 +122,11 @@ https://github.com/strickyak/copico-bonobo/blob/main/v2.4/firmware/c/bonobo.cpp
 
 Tether program:
 https://github.com/strickyak/copico-bonobo/blob/main/v2.4/tether/tether.go
+
+Everything uses the MIT Open Source license:
+https://github.com/strickyak/copico-bonobo/blob/main/LICENSE
+This allows anyone to create and sell boards,
+even with changes.  And the same for the software.
 
 ## GPIO Pin usage
 
@@ -180,6 +187,11 @@ will be copied to Coco's /HALT, /SLENB, /CART, and /NMI signals.
 When `g_spoon` is HIGH, the buffer is turned off, and those
 four Coco signals are unaffected.
 
+`g_reset` and `g_eclk` are buffered, level-shifted versions
+of the /RESET and E signals from the Coco.  This /RESET is
+for watching to see if the Coco resets; it is not a signal
+that the Bonobo can assert.
+
 ## Software-Defined I/O Port
 
 By default, the Bonobo I/O port uses address $FF68-$FF6B.
@@ -200,20 +212,23 @@ other address ranges:
 [4] Cut JP1 and connect J5 Pin 5 to the specified pin on J5.
 
 Four signals are decoded by chips on the card
-and presented to the Pi Pico fully decoded on
-four pins:
+and presented to the Pi Pico
+as active-Low, fully decoded strobes on these four pins:
 
 | GPIO Pin | Name | Active LOW strobe when |
 |----------|------|----------------|
 | 22 | `g_wc` | Write Control: the 6809 writes to the Control Port |
-| 26 | `g_jc` | Read Control: the 6809 reads the Control Port |
+| 26 | `g_rc` | Read Control: the 6809 reads the Control Port |
 | 27 | `g_wd` | Write Data: the 6809 writes to the Data Port |
-| 28 | `g_jd` | Read Data: the 6809 reads the Data Port |
+| 28 | `g_rd` | Read Data: the 6809 reads the Data Port |
 
 The purpose of having two address for each port is to allow
-16-bit reads and writes to the Data Port.
+16-bit reads and writes to the Data Port, for faster
+transfers.
 
 Notice that no Address Bus lines reach the Pi Pico,
 only the fully decoded strobes.  That makes it easy to
 have one state machine using a WAIT instruction to wait
-on a 0 or a 1 on the GPIO pin.
+on a 0 or a 1 on the GPIO pin.  The strobes will go HIGH
+when the E clock drops, marking the end of the cycle,
+and marking when results on the Data Bus are latched.
