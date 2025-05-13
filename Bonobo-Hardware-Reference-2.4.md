@@ -6,8 +6,8 @@
 | J1 P4      | 3           | available  |
 | J1 P5      | 4           | available  |
 | J1 P6      | 5           | available  |
-| J1 P7      | 6           | /cart  [1] |
-| J1 P8      | 7           | /nmi   [2] |
+| J1 P7      | 6           | `g_cart`  [1] |
+| J1 P8      | 7           | `g_nmi`   [2] |
 | J6 P1      | 8           | gd0        |
 | J6 P2      | 9           | gd1        |
 | J6 P3      | 10          | gd2        |
@@ -16,16 +16,16 @@
 | J6 P6      | 13          | gd5        |
 | J6 P7      | 14          | gd6        |
 | J6 P8      | 15          | gd7        |
-| J2 P4      | 16          | g\_dir     |
-| J2 P3      | 17          | g\_halt    |
-| J2 P2      | 18          | g\_slenb   |
-| J2 P1      | 19          | g\_spoon   |
-| J5 P8      | 20          | g\_reset   |
-| J5 P7      | 21          | g\_eclk    |
-| J2 P8      | 22          | g\_wc      |
-| J2 P7      | 26          | g\_rc      |
-| J2 P6      | 27          | g\_wd      |
-| J2 P5      | 28          | g\_rd      |
+| J2 P4      | 16          | `g_dir`     |
+| J2 P3      | 17          | `g_halt`    |
+| J2 P2      | 18          | `g_slenb`   |
+| J2 P1      | 19          | `g_spoon`   |
+| J5 P8      | 20          | `g_reset`   |
+| J5 P7      | 21          | `g_eclk`    |
+| J2 P8      | 22          | `g_wc`      |
+| J2 P7      | 26          | `g_rc`      |
+| J2 P6      | 27          | `g_wd`      |
+| J2 P5      | 28          | `g_rd`      |
 
 [1] Unless you cut JP2, making GPIO 6 available.
 
