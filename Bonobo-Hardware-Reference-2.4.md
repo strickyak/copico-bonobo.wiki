@@ -1,11 +1,134 @@
+## Bonobo Connections
+
+The Bonobo card fits into the expansion port
+of a Radio Shack / Tandy Color Computer,
+model 1, 2, or 3.  (It probably also works
+in a Dragon computer, which has the same expansion port.)
+
+The card has a Raspberry Pi Pico soldered to it,
+with a USB Micro connector to power the card
+and to connect it to a PC.  The PC may be on the
+internet, to give the Coco internet access, or the
+PC may hold resources locally (i.e. disk files)
+to serve to the Coco.
+
+The PC runs a program
+called `tether` to communicate with the Pi Pico
+on the Bonobo card.  The Pi Pico runs firmware
+called `bonobo.uf2`.  Compiled versions of that
+software is currently released here:
+
+http://pizga.net/releases/nekot-bonobo-quick-release/
+
+The README in those releases tell you how to use
+the software.
+
+By "PC" we mean a modern (2010's or 2020's) machine, and may be
+running Windows, MacOS, Linux for Intel or AMD,
+or Linux for Raspberry Pi.  The `tether` program
+is currently released for these 8 PC operating systems:
+
+* For a 32-bit Linux on Intel / AMD:
+    tether.linux-386.exe
+
+* For a 64-bit Linux on Intel / AMD:
+    tether.linux-amd64.exe
+
+* For a 64-bit Raspberry Pi OS:
+    tether.linux-arm64.exe
+
+* For a 32-bit Raspberry Pi OS:
+    tether.linux-arm-7.exe
+
+* For older MacOS on Intel:
+    tether.mac-amd64.exe
+
+* For newer MacOS on Apple Silicon (M1, M2, M3, M4...):
+    tether.mac-arm64.exe
+
+* For 32-bit Windows:
+    tether.win-386.exe
+
+* For 64-bit Windows:
+    tether.win-amd64.exe 
+
+The `tether` programs are also available here:
+
+http://pizga.net/releases/nekot-bonobo-quick-release/
+
+## Bonobo Intentions
+
+The Bonobo card is designed to do three things:
+
+1. Be a general purpose I/O board, with the purpose
+defined in software.  To this end, it has a control
+port and a data port, each occupying two addresses,
+and each can be read or written to.
+
+2. Be a programmable timer, that can interrupt the 
+Coco with either /CART or /NMI on a periodic basis.
+The primary purpose of this is for playing music
+samples on the Coco at a regular rate.
+
+3. Use "Spoon Feeding" as a custom booting mechanism.
+This is a technique using /HALT and /SLENB to
+carefully place 6809 instructions on the coco's
+data bus at just the right time, to have it load
+an initial program into RAM and then jump to it.
+
+The hardware design is open source, and has almost all
+of its signals surfaced so that it is easy to add
+header pins for them (just solder them on yourself).
+
+The firmware that runs on the Pi Pico on the card
+is open source and easily modified.  So is the
+"tether" program that runs on your PC.
+
+For instance, you could re-purpose the Bonobo card
+to manage an SD Card.  SD Cards use SPI protocol
+to communicate, and the GPIO pins 0, 1, 2, and 3
+on the Pico can be configured to speak SPI
+in hardware.
+
+## Bonobo Hardware Versions
+
+The publically distributed version is 2.4.
+
+The only difference from version 2.3 is that
+on version 2.4, GPIO pins 6 and 7 can be used for controlling
+the /CART and /NMI signals to the Coco.
+On version 2.3, those GPIO pins are available
+for other uses, and /CART and /NMI are not connected
+to anything.
+
+Version 2.2 had a mistake that required a couple
+of bodge wires and limited its functionality.
+It also had an error, that it still said it was
+version 2.1.
+
+## GITHUB Repository
+
+https://github.com/strickyak/copico-bonobo
+
+Schematic Diagram:
+https://github.com/strickyak/copico-bonobo/blob/main/v2.4/spoon24b/spoon24b.schematic.png
+
+Pico Firmware:
+https://github.com/strickyak/copico-bonobo/blob/main/v2.4/firmware/c/bonobo.cpp
+
+Tether program:
+https://github.com/strickyak/copico-bonobo/blob/main/v2.4/tether/tether.go
+
+## GPIO Pin usage
+
 | Header Pin | GPIO Number | Connection |
 |------------|-------------|------------|
-| J1 P1      | 0           | available  |
-| J1 P2      | 1           | available  |
-| J1 P3      | 2           | available  |
-| J1 P4      | 3           | available  |
-| J1 P5      | 4           | available  |
-| J1 P6      | 5           | available  |
+| J1 P1      | 0           | Available  |
+| J1 P2      | 1           | Available  |
+| J1 P3      | 2           | Available  |
+| J1 P4      | 3           | Available  |
+| J1 P5      | 4           | Available  |
+| J1 P6      | 5           | Available  |
 | J1 P7      | 6           | `g_cart`  [1] |
 | J1 P8      | 7           | `g_nmi`   [2] |
 | J6 P1      | 8           | gd0        |
@@ -27,6 +150,8 @@
 | J2 P6      | 27          | `g_wd`      |
 | J2 P5      | 28          | `g_rd`      |
 
+`Available` means unused; available for other experimental uses.
+
 [1] Unless you cut JP2, making GPIO 6 available.
 
 [2] Unless you cut JP3, making GPIO 7 available.
@@ -46,6 +171,13 @@ will be copied to Coco's /HALT, /SLENB, /CART, and /NMI signals.
 When `g_spoon` is HIGH, the buffer is turned off, and those
 four Coco signals are unaffected.
 
+## Software-Defined I/O Port
+
+By default, the Bonobo I/O port uses address $FF68-$FF6B.
+
+It is possible to alter the hardware to use three
+other address ranges:
+
 | Control Port Addrs | Data Port Addrs | How to Config |
 |--------------------|-----------------|---------------|
 | FF68 & FF69        | FF6A & FF6B     | default [3]   |
@@ -56,6 +188,23 @@ four Coco signals are unaffected.
 
 [3] The default address, if you do not cut JP1.
 
-[4] Cut JP1 and connect J5 Pin 5 to the named pin on J5.
+[4] Cut JP1 and connect J5 Pin 5 to the specified pin on J5.
 
+Four signals are decoded by chips on the card
+and presented to the Pi Pico fully decoded on
+four pins:
 
+| GPIO Pin | Name | Active LOW strobe when |
+|----------|------|----------------|
+| 22 | `g_wc` | Write Control: the 6809 writes to the Control Port |
+| 26 | `g_jc` | Read Control: the 6809 reads the Control Port |
+| 27 | `g_wd` | Write Data: the 6809 writes to the Data Port |
+| 28 | `g_jd` | Read Data: the 6809 reads the Data Port |
+
+The purpose of having two address for each port is to allow
+16-bit reads and writes to the Data Port.
+
+Notice that no Address Bus lines reach the Pi Pico,
+only the fully decoded strobes.  That makes it easy to
+have one state machine using a WAIT instruction to wait
+on a 0 or a 1 on the GPIO pin.
