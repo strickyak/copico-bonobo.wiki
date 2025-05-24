@@ -34,7 +34,7 @@ as it mounts the Pi Pico as a filesystem with a name like
 
     /media/strick/RPI-something
 
-Type "df" to see that the `/media/*` name
+Type `df` to see that the `/media/*` name
 is at the bottom of the filesystems.
 
 Copy the file `bonobo.uf2` to that directory:
