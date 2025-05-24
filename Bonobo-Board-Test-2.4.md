@@ -91,8 +91,8 @@ Type `C` and hit ENTER.  You should get a clock.
 airport, and it also sets the time zone.) 
 
 Hit BREAK.  Type `/R MUSIC` and hit ENTER.
-You should hear some tones and scales and eventually
-the "Ode to Joy". 
+You should hear some tones and scales and eventually the "Ode to Joy".  
+(This tests that the NMI line is working.)
 
 ## Resetting the Bonobo
 
