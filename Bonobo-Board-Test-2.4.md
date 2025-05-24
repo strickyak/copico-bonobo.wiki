@@ -83,7 +83,7 @@ start playing Conway's Life.
 
 Hit BREAK.  You should get an orange text screen.
 
-Type `0` and hit ENTER (that was digit 0).  
+Type `0` and hit ENTER (that was digit `0`).  
 The screen should turn Green.
 
 Type `C` and hit ENTER.  You should get a clock.
