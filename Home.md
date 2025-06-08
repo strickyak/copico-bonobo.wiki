@@ -1,4 +1,11 @@
-Welcome to the copico-bonobo wiki!
+The Copico Bonobo is a software-defined peripheral cartridge for the Radio Shack (Tandy) Color Computer model 1, 2, or 3.
+
+It is one way to run the [Nekotos](X) Multi-Coco Gaming OS, using the Bonobo cartridge
+as an OS-booting mechanism and/or as a networking device.
+
+* Use our plans or evolve your own: https://github.com/strickyak/copico-bonobo
+
+* Or buy one from [Computer CoNect](https://computerconect.com/collections/coco-hardware)
 
 * [Bonobo 2.4 Hardware Reference](Bonobo-Hardware-Reference-2.4)
 
